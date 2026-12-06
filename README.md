@@ -39,6 +39,19 @@ curl http://localhost:8000/health
  
 The health response must contain your own `RUN_ID`.
  
+### Fix YugabyteDB volume permissions
+
+If `yb1` keeps restarting and its logs show `Permission denied: '/home/yugabyte/yb_data/conf'`, the YugabyteDB process cannot write to the mounted `yb1-data` volume. From the repository directory, stop `yb1`, use a one-off container to give the `yugabyte` user ownership of the data directory, and start `yb1` again.
+
+```powershell
+docker compose stop yb1
+docker compose run --rm --no-deps --user 0:0 --entrypoint /bin/sh yb1 -c 'chown -R yugabyte /home/yugabyte/yb_data'
+docker compose up -d yb1
+docker compose exec yb1 postgres/bin/pg_isready -U yugabyte -h yb1 -p 5433
+```
+
+Repeat the readiness check until it reports `accepting connections`, then continue with the API and backup worker startup above.
+
 ## Final cluster setup
  
 Set the multi-host connection string in `.env`:
