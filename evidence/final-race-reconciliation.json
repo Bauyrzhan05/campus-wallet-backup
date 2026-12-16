@@ -1,0 +1,45 @@
+{
+  "time": "2026-12-16T11:40:29.013797+00:00",
+  "run_id": "CWFB-STUD23068008-RUN01",
+  "sender": "f80cf850-d188-4b13-b6a5-edfcdc93ae94",
+  "receiver": "02f59c76-438d-49b3-984f-ed88eaa02728",
+  "results": [
+    {
+      "http": 201,
+      "body": {
+        "transfer_id": "38e51ca1-0c15-40e2-a44a-9f4a497488c0",
+        "run_id": "CWFB-STUD23068008-RUN01",
+        "idempotency_key": "aab15ef6-6b7d-4b5c-8cd3-e7894c8a8eb6",
+        "from_account": "f80cf850-d188-4b13-b6a5-edfcdc93ae94",
+        "to_account": "02f59c76-438d-49b3-984f-ed88eaa02728",
+        "amount": "10.00",
+        "status": "RECEIPT_PENDING",
+        "receipt": {
+          "file_id": "49f53d26-341d-43c9-bfe6-01af72562397",
+          "run_id": "CWFB-STUD23068008-RUN01",
+          "owner_name": "wallet-service",
+          "original_name": "receipt-38e51ca1-0c15-40e2-a44a-9f4a497488c0.json",
+          "file_kind": "RECEIPT",
+          "transfer_id": "38e51ca1-0c15-40e2-a44a-9f4a497488c0",
+          "sha256": null,
+          "size_bytes": null,
+          "status": "PENDING"
+        }
+      }
+    },
+    {
+      "http": 409,
+      "body": {
+        "detail": "Insufficient balance"
+      }
+    }
+  ],
+  "balances": {
+    "02f59c76-438d-49b3-984f-ed88eaa02728": "10.00",
+    "f80cf850-d188-4b13-b6a5-edfcdc93ae94": "0.00"
+  },
+  "reconciliation": {
+    "transfers": 513,
+    "invalid": 0
+  }
+}
