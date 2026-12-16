@@ -1,0 +1,14 @@
+﻿[
+    {
+        "account_id":  "de49b6d0-11bb-472d-b516-ac0965a064cd",
+        "owner_name":  "B9-Sender-20261216-162024",
+        "balance":  "1000.00",
+        "run_id":  "CWFB-STUD23068008-RUN01"
+    },
+    {
+        "account_id":  "097a86a6-970d-4295-8f87-1e564cd05d14",
+        "owner_name":  "B9-Receiver-20261216-162024",
+        "balance":  "0.00",
+        "run_id":  "CWFB-STUD23068008-RUN01"
+    }
+]

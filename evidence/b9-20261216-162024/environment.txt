@@ -1,0 +1,10 @@
+﻿RUN_ID=CWFB-STUD23068008-RUN01
+commit=17e80104c8e4d6d6fd72ff66c2fb5e9470eaabff
+project=campus-wallet-backup
+OS=Майкрософт Windows 10 Pro
+CPU=13th Gen Intel(R) Core(TM) i7-1355U
+RAM_GiB=31.7
+Docker=28.5.1
+Compose=2.40.3-desktop.1
+worker_1_delay=0
+worker_2_delay=0
