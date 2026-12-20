@@ -1,0 +1,6 @@
+Checksum verification of saved endterm artifacts
+Files were compared byte for byte and rehashed from the repository copies.
+File               Bytes  SHA-256
+sample.txt          54  3979721c511ec9ae1ca21db01279906e5228dba970583c5911f51e5c6b32a402
+restored-copy.txt   54  3979721c511ec9ae1ca21db01279906e5228dba970583c5911f51e5c6b32a402
+backup-copy.txt     54  3979721c511ec9ae1ca21db01279906e5228dba970583c5911f51e5c6b32a402

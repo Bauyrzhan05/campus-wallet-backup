@@ -1,0 +1,11 @@
+B6 recovery timeline from the recorded run (UTC+05:00)
+Dec 15 23:28:48  yb2 stopped. The accounts tablet leader moved from yb2 to yb1.
+Dec 15 23:48:07  After the one-node test: three nodes visible, three accounts, total 1200.00.
+Dec 15 23:53:05  yb2 and yb3 stopped.
+Dec 15 23:54:18  Transfer ended with HTTP 500 after 6.60 s.
+Dec 15 23:56:16  Restart of yb2 and yb3 requested.
+Dec 15 23:56:49  First recovery request timed out.
+Dec 16 00:11:47  Same recovery key returned HTTP 201. Exact recovery time is unknown.
+The 1200.00 snapshot precedes the two-node outage. An immediate balance and ledger snapshot for the two-node recovery is unavailable.
+Later check (Dec 16 11:40:29 UTC): 513 transfers checked with 0 invalid ledger pairs.
+Sources: b6-events.txt, b6-state-one-down.txt, b6-state-rejoined.txt, b6-transfers.txt, final-race-reconciliation.json.

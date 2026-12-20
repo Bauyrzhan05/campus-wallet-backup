@@ -1,23 +1,25 @@
 Student: Erman Bauyrzhan | ID: 23068008
 RUN_ID: CWFB-STUD23068008-RUN01
 Repository: https://github.com/Bauyrzhan05/campus-wallet-backup
-Tested application commit (B8/B9): 17e80104c8e4d6d6fd72ff66c2fb5e9470eaabff
-Packaging commit: resolve locally with git rev-parse final^{commit}
-Release tags: final, final-release (same packaging commit)
+Tested application commit: 17e80104c8e4d6d6fd72ff66c2fb5e9470eaabff
+Submission ref: refs/tags/final-release (git rev-parse "final-release^{commit}")
 Endterm tag: endterm, commit 30f5780b8d9143f69a5443ff60571b40ba0efde2
 Windows 10 Pro | Intel Core i7-1355U | 31.7 GiB RAM
 Docker 28.5.1 | Compose 2.40.3-desktop.1 | project campus-wallet-backup
 MinIO host http://localhost:9000 | internal http://minio:9000 | bucket campus-wallet-student07
+A4: original, backup and restored 54-byte files match byte for byte. See a4-restore-checksum.txt.
 B5 file 4a178b6f-dc3a-4d75-928a-09cdf9243e68, job 1764b73d-b497-496f-b826-75b2a76f1959
 2026-12-15 17:28:23.540087 to 17:28:56.306646 UTC, creation to final update 32.766559 s.
 worker-2 RUNNING attempt 1 -> worker-1 VERIFIED attempt 2. Lease configured 15 s. Exact crash instant unrecorded.
 B6 local UTC+05:00: Dec 15 23:22:37 baseline HTTP 201. 23:28:48 yb2 stopped.
-accounts tablet ae7cf92a1f2e4101971c8dc2ebda5005 leader yb2 -> yb1. Total balance 1200.00.
+accounts tablet ae7cf92a1f2e4101971c8dc2ebda5005 leader yb2 -> yb1. At 23:48:07, three nodes and total 1200.00, after the one-node test.
 During stop, batch 2: 50/50, p95 19614.36 ms. Baseline: 50/50, p95 1263.78 ms.
 23:53:05 yb2+yb3 stopped. 23:54:18 HTTP 500. 23:56:16 restart requested.
-23:56:49 timeout. Dec 16 00:11:47 first logged successful recovery response; exact availability instant unknown.
+23:56:49 timeout. Dec 16 00:11:47 first logged HTTP 201 using the same recovery key.
+Exact recovery time and immediate balance/ledger snapshot after the two-node outage are unavailable.
+Sources: b6-events.txt, b6-state-one-down.txt, b6-state-rejoined.txt, b6-recovery-evidence.txt.
 B7 final-integration-fixed.txt: 6 passed, 2 warnings, 4.89 s.
-B8 before/after: 98d809bd-ef1f-4280-afc7-a231c63fb12e, 2 ledger rows, matching balances and backup.
+B8 API healthy after redeploy. Before/after: 98d809bd-ef1f-4280-afc7-a231c63fb12e, 2 ledger rows, matching balances and backup.
 Restored SHA-256 e9b389181d9bcee7c80e7447867fec7138bf3bac26406451d4902ed30f1ef6d7
 B9 2026-12-16 UTC+05:00, both worker delays 0 s, amount 1.00, 50 requests per level.
 1 client 16:25:57–16:26:19 | 50 successes | 0 errors | 2.33 req/s | median 404.49 | p95 601.86 ms
@@ -26,4 +28,4 @@ B9 2026-12-16 UTC+05:00, both worker delays 0 s, amount 1.00, 50 requests per le
 Evidence: b9-20261216-162024/environment.txt, load-summary.csv, load-1/5/10.txt, accounts-before/after.json.
 Additional assisted verification 2026-12-16 11:40:29 UTC: race 201/409; 513 transfers, 0 invalid ledger pairs.
 Limitations: single host, single MinIO, SQL/object operations separate, one sample per load level; HTTP timing excludes final receipt backup.
-Contribution: student ran original lab and measurements. AI helped diagnose, check the final race and ledger, and prepare submission materials.
+Contribution: student ran original lab and measurements. AI helped diagnose, check the final race and ledger, and prepare submission materials, including the evidence presentation.
